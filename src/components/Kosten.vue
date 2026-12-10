@@ -45,7 +45,12 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" v-html="item.icon"></svg>
             </div>
             <h4 class="font-semibold text-ink mb-2">{{ item.title }}</h4>
-            <p class="text-sm text-ink/65 leading-relaxed">{{ item.text }}</p>
+            <p
+              v-for="(p, i) in [].concat(item.text)"
+              :key="i"
+              class="text-sm text-ink/65 leading-relaxed"
+              :class="{ 'mt-3': i }"
+            >{{ p }}</p>
           </div>
         </div>
 
@@ -120,7 +125,11 @@ const privatBeihilfe = {
 
 const selbstzahlende = {
   title: 'Selbstzahlende',
-  text: 'Auch ohne Kostenübernahme sind Sie willkommen. Transparente Kosten, ohne Diagnosemeldung an eine Versicherung.',
+  // Absatz 1 und der GOP-Satz wörtlich von Isabelle (Dezember 2026).
+  text: [
+    'Es besteht selbstverständlich immer auch die Möglichkeit, die Kosten für eine Therapie selbst zu übernehmen. Das hat den Vorteil, dass Sie die Behandlung schnell und unkompliziert beginnen können – jegliche Bürokratie in Form von Anträgen und Formularen entfällt.',
+    'Die Kosten orientieren sich an der Gebührenordnung für Psychotherapeuten (GOP). Eine Diagnosemeldung an eine Versicherung erfolgt nicht.',
+  ],
   icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />',
 }
 
